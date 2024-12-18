@@ -1,6 +1,7 @@
 use numbrs::Matrix;
 use num::Complex;
 
+use std::cmp::PartialEq;
 /// Represents a qubit state as a 2x1 matrix (column vector).
 #[derive(Debug, Clone)]
 pub struct Qubit {
@@ -53,5 +54,11 @@ impl Qubit {
     /// Probability of measuring |1⟩
     pub fn prob_one(&self) -> f64 {
         self.state.elements[1][0].norm_sqr()
+    }
+}
+
+impl PartialEq for Qubit {
+    fn eq(&self, other: &Self) -> bool {
+        self.state.elements == other.state.elements
     }
 }
