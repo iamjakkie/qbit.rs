@@ -13,6 +13,13 @@ impl Gate {
         Self { matrix }
     }
 
+    pub fn not() -> Self {
+        Self::new(Matrix::new([
+            [Complex::new(0.0, 0.0), Complex::new(1.0, 0.0)], // [0, 1]
+            [Complex::new(1.0, 0.0), Complex::new(0.0, 0.0)], // [1, 0]
+        ]))
+    }
+
     /// Returns the Pauli-X gate
     pub fn x() -> Self {
         Self::new(Matrix::new([
