@@ -1,6 +1,6 @@
-use numbrs::Matrix;
-use num::Complex;
 use crate::qubit::Qubit;
+use num::Complex;
+use numbrs::Matrix;
 
 #[derive(Debug, Clone)]
 pub struct Gate {
@@ -40,16 +40,14 @@ impl Gate {
     pub fn h() -> Self {
         let factor = 1.0 / 2.0f64.sqrt();
         Self::new(Matrix::new([
-            [Complex::new(factor, 0.0), Complex::new(factor, 0.0)],  // [1/√2, 1/√2]
+            [Complex::new(factor, 0.0), Complex::new(factor, 0.0)], // [1/√2, 1/√2]
             [Complex::new(factor, 0.0), Complex::new(-factor, 0.0)], // [1/√2, -1/√2]
         ]))
     }
 
     /// Applies the gate to a qubit and returns the resulting qubit state.
     pub fn apply(&self, qubit: &Qubit) -> Qubit {
-        let new_state = self.matrix * qubit.state().clone(); // Matrix-vector multiplication
-        Qubit {
-            state: new_state,
-        }
+        let new_state = self.matrix * *qubit.state(); // Matrix-vector multiplication
+        Qubit { state: new_state }
     }
 }

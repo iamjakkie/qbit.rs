@@ -1,10 +1,10 @@
 //! Single-qubit state and gates.
 
-mod qubit;
 mod gate;
+mod qubit;
 
-pub use qubit::Qubit;
 pub use gate::Gate;
+pub use qubit::Qubit;
 
 #[macro_export]
 macro_rules! qubit {

@@ -1,5 +1,5 @@
-use numbrs::Matrix;
 use num::Complex;
+use numbrs::Matrix;
 
 use std::cmp::PartialEq;
 /// Represents a qubit state as a 2x1 matrix (column vector).
