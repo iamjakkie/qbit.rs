@@ -1,6 +1,6 @@
 #[cfg(test)]
 mod tests {
-    use qbitrs::{qubit, Gate, Qubit};
+    use qbitrs::{qubit, Gate};
 
     #[test]
     fn test_gate_apply() {

@@ -5,14 +5,18 @@ use std::cmp::PartialEq;
 /// Represents a qubit state as a 2x1 matrix (column vector).
 #[derive(Debug, Clone)]
 pub struct Qubit {
-    pub state: Matrix<Complex<f64>, 2, 1>,
+    pub(crate) state: Matrix<Complex<f64>, 2, 1>,
 }
 
 impl Qubit {
     /// Create a new qubit with custom coefficients |ψ⟩ = α|0⟩ + β|1⟩
     pub fn new(alpha: Complex<f64>, beta: Complex<f64>) -> Result<Self, &'static str> {
-        // Ensure normalization: |α|^2 + |β|^2 = 1
+        // A comparison with NaN is false, so reject a non-finite norm before the tolerance check.
         let norm_sqr = alpha.norm_sqr() + beta.norm_sqr();
+        if !norm_sqr.is_finite() {
+            return Err("Coefficients must be finite");
+        }
+        // Ensure normalization: |α|^2 + |β|^2 = 1
         if (norm_sqr - 1.0).abs() > 1e-9 {
             return Err("Coefficients must be normalized: |α|^2 + |β|^2 = 1");
         }

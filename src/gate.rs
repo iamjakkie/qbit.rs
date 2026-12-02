@@ -8,8 +8,8 @@ pub struct Gate {
 }
 
 impl Gate {
-    /// Creates a new quantum gate from a 2x2 matrix.
-    pub fn new(matrix: Matrix<Complex<f64>, 2, 2>) -> Self {
+    /// Builds a gate from a 2×2 matrix. Private so the public API is the known unitaries.
+    fn new(matrix: Matrix<Complex<f64>, 2, 2>) -> Self {
         Self { matrix }
     }
 
