@@ -3,8 +3,8 @@ use num::Complex;
 #[test]
 fn qubit_macro_forms_work_without_importing_types() {
     let default_state = qbitrs::qubit!();
-    let zero = qbitrs::qubit!("0");
-    let one = qbitrs::qubit!("1");
+    let zero = qbitrs::qubit!(0);
+    let one = qbitrs::qubit!(1);
     assert_eq!(default_state, zero);
     assert_ne!(zero, one);
 

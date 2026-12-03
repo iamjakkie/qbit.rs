@@ -8,11 +8,11 @@ pub use qubit::Qubit;
 
 #[macro_export]
 macro_rules! qubit {
-    // Match specific |0⟩ or |1⟩ states
-    ("0") => {
+    // |0⟩ and |1⟩
+    (0) => {
         $crate::Qubit::zero()
     };
-    ("1") => {
+    (1) => {
         $crate::Qubit::one()
     };
     // Match two arguments for alpha and beta
