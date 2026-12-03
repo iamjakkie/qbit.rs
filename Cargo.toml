@@ -5,3 +5,4 @@ edition = "2021"
 
 [dependencies]
 numbrs = { git = "https://github.com/iamjakkie/numb.rs", branch = "main" }
+num = "0.4"
